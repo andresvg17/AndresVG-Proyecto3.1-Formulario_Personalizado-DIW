@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./hojaDeEstilos.css">
+  <title>Proyecto 3.1 Tema 3</title>
+</head>
+
+<body>
+  <h1>Por favor, introduce los datos solicitados</h1>
+  <form>
+    <fieldset class="datosPersonales">
+      <legend>Datos Personales</legend> <br>
+      <label for="nombre">Nombre: </label>
+      <input type="text" name="nombre" id="nombre" placeholder="Obligatorio">
+
+      <br><br>
+
+      <label for="apellidos">Apellidos: </label>
+      <input type="text" name="apellidos" id="apellidos" size="50px" placeholder="Obligatorio" autofocus>
+
+      <br><br>
+
+      <fieldset class="edades">
+        <legend>Edad: </legend>
+
+        <label for="18-25"><input type="radio" name="edad" id="18-25">18 a 25</label>
+        <label for="26-35"><input type="radio" name="edad" id="26-35">26 a 35</label>
+        <label for="36-45"><input type="radio" name="edad" id="36-45">36 a 45</label>
+        <label for="46-55"><input type="radio" name="edad" id="46-55">46 a 55</label>
+        <label for="mayor55"><input type="radio" name="edad" id="mayor55">Mayor de 55</label>
+        <label for="nsnc"><input type="radio" name="edad" id="nsnc" checked>NS/NC</label>
+      </fieldset>
+
+      <br>
+
+      <fieldset class="intereses">
+        <legend>Intereses:</legend>
+        <label for="interesArte">Arte y Literatura <input type="checkbox" name="interesArte" id="interesArte"></label>
+        <br>
+        <label for="interesCiencia">Ciencia y Tecnología <input type="checkbox" name="interesCiencia" id="interesCiencia"></label>
+        <br>
+        <label for="interesPolitica">Política y Sociedad <input type="checkbox" name="interesPolitica" id="interesPolitica"></label>
+        <br>
+        <label for="interesOcio">Ocio y Deporte <input type="checkbox" name="interesOcio" id="interesOcio"></label>
+        <br>
+        <label for="interesCine">Cine y Televisión <input type="checkbox" name="interesCine" id="interesCine"></label>
+      </fieldset>
+
+      <br>
+
+      <label for="codigoPostal">Código Postal: </label>
+      <input type="text" name="codigoPostal" id="codigoPostal" size="5px">
+
+    </fieldset>
+
+    <br>
+
+    <fieldset class="otroDatos">
+      <legend>Otros datos</legend>
+
+      <h3>Color favorito</h3>
+
+      <label for="colorFavoritoRojo"><input type="radio" name="colorFavorito" id="colorFavoritoRojo" checked>Rojo</label>
+      <label for="colorFavoritoAzul"><input type="radio" name="colorFavorito" id="colorFavoritoAzul">Azul</label>
+      <label for="colorFavoritoAmarillo"><input type="radio" name="colorFavorito" id="colorFavoritoAmarillo">Amarillo</label>
+      <label for="colorFavoritoVerde"><input type="radio" name="colorFavorito" id="colorFavoritoVerde">Verde</label>
+
+      <br>
+
+      <h3>Asignaturas favoritas</h3>
+
+      <label for="asignaturaDWEC"><input type="checkbox" name="asignaturaDWEC" id="asignaturaDWEC">DWEC</label> <br>
+      <label for="asignaturaDWES"><input type="checkbox" name="asignaturaDWES" id="asignaturaDWES">DWES</label> <br>
+      <label for="asignaturaDIW"><input type="checkbox" name="asignaturaDIW" id="asignaturaDIW" checked>DIW</label> <br>
+      <label for="asignaturaDAW"><input type="checkbox" name="asignaturaDAW" id="asignaturaDAW">DAW</label> <br>
+      <label for="asignaturaIPPE2"><input type="checkbox" name="asignaturaIPPE2" id="asignaturaIPPE2">IPPE2</label> <br>
+      <label for="asignaturaDASP"><input type="checkbox" name="asignaturaDASP" id="asignaturaDASP">DASP</label> <br>
+      <label for="asignaturaSOP"><input type="checkbox" name="asignaturaSOP" id="asignaturaSOP">SOP</label> <br>
+
+      <h3>Probabilidad de aprobar</h3>
+      <label for="porcentaje">Porcentaje: </label>
+      <input type="number" name="porcentaje" id="porcentaje" value="50" min="1" max="100">
+      
+    </fieldset>
+
+    <br>
+    <div>
+      <input type="submit" value="Enviar formulario">
+      <input type="reset" value="Reiniciar formulario">
+    </div>
+  </form>
+</body>
+
+</html>

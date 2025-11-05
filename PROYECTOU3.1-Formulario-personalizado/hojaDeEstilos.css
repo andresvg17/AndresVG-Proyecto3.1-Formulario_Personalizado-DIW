@@ -1,0 +1,197 @@
+/* estilos generales para los dos formularios*/
+:root {
+    --tituloPrincipal: rgb(121, 76, 185);
+    --titulos: rgb(121, 76, 185);
+    --fondo: rgb(249, 182, 193);
+    --fondo2: rgba(244, 160, 122);
+    --borde: rgb(179, 111, 198);
+    --legends: rgb(121, 76, 185);
+    --labels: rgb(174, 62, 94);
+    --letras: rgb(133, 29, 161);
+    --marcado: rgb(201, 17, 188);
+}
+
+/* Antes de entrar en cada formulario, estilos que comparten */
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+form {
+    margin: auto;
+}
+h1 {
+    text-align: center;
+    font-size: 3vh;
+    color: var(--tituloPrincipal);
+}
+
+fieldset {
+    background-color: var(--fondo);
+    border-color: var(--borde);
+    border-width: 3px;
+    border-style: solid;
+}
+
+fieldset > legend {
+    background-color: var(--legends);
+    color: white;
+}
+
+/* Primer Formulario (el de datos personales) */
+fieldset > label[for='nombre'], label[for='apellidos'], label[for='codigoPostal'] {
+    color: var(--labels);
+    font-weight: bold;
+}
+
+/* cuando algún campo esté activo o se esté editando el fieldset principal cambia a otro*/
+fieldset.datosPersonales:focus-within {
+    background-color: lightblue;
+}
+
+/* Para los campos que tenga el placeholder obligatorio (nombre y apellido) */
+input[placeholder="Obligatorio"]{
+    background-color: rgb(216, 114, 131);
+}
+/* Respectivo focus para cuando estan seleccionados */
+input[placeholder="Obligatorio"]:focus{
+    border: 3.5px solid blue;
+}
+/* Para los fondos de los fieldset del fieldset principal de datos prsonales */
+fieldset.datosPersonales > fieldset.edades, fieldset.intereses {
+    background-color: var(--fondo2);
+}
+
+/* Color de la letra de ambos fielddset*/
+label:has(input[name="edad"]) {
+    color: var(--letras);
+    font-weight: bold;
+}
+
+fieldset.intereses > label {
+    color: var(--letras);
+}
+
+/* Estilo de la letra del legend que sea hijo de fieldset edades*/
+fieldset.datosPersonales > fieldset.edades > legend {
+    font-weight: bold;
+}
+/* Lo mismo pero que sea hijo del fieldset intereses*/
+fieldset.datosPersonales > fieldset.intereses > legend {
+    font-weight: bold;
+}
+
+/* Para los labels que haya en el fieldset intereses, que estén en itálica*/
+fieldset.datosPersonales > fieldset.intereses > label {
+    font-style: italic;
+}
+
+/* para codigo postal ponerle un estilo distintos a los anteriores*/
+input[name="codigoPostal"] {
+    background-color: rgb(166, 213, 213);
+}
+
+input[name="codigoPostal"]:focus{
+    border: 3.5px solid blue;
+    background-color: red;
+}
+
+/* ESTILOS ADICIONALES */
+
+/* Para los labels cuyo interior contenga un input de tipo radio que esté marcado*/
+label:has(input[type="radio"]:checked) {
+    color: var(--marcado);
+    accent-color: var(--marcado);
+}
+
+fieldset.intereses > label > input[type="checkbox"]:checked:hover {
+    accent-color: darkred;
+}
+
+/* para el circulito del input radio le ponemos otro color cuando está marcado*/
+fieldset.datosPersonales > fieldset.edades > label > input[type="radio"]:checked {
+    accent-color: var(--marcado);
+}
+fieldset.datosPersonales > fieldset.edades > label > input[type="radio"]:checked:hover {
+    accent-color: green;
+}
+
+
+/* ----------------------------------------------------------- */
+
+/* Segundo formulario el de (otros datos) */
+
+/* títulos del formulario */
+h3 {
+    color: rgb(121, 76, 185);
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* inputs de tipo de radio sin marcar */
+fieldset.otroDatos > label:has(input[type="radio"]){
+    color: var(--letras);
+    font-weight: bold;
+}
+
+/* input de tipo radio marcado */
+fieldset.otroDatos > label:has(input[type="radio"]:checked) {
+    color: var(--marcado);
+    accent-color: blue;
+}
+fieldset.otroDatos > label:has(input[type="checkbox"]){
+    color: rgb(174, 62, 94);
+    font-weight: bold;
+}
+
+/* estilos para el campo porcentaje*/
+label[for="porcentaje"] {
+    color: rgb(174, 62, 94);
+    font-weight: bold;
+}
+input[name="porcentaje"] {
+    background-color: rgb(166, 213, 213);
+}
+
+/* estilo pra cuando paso el ratón encima del campo que esta marcado*/
+fieldset.otroDatos > label > input[type="radio"]:checked:hover {
+    accent-color: green;
+}
+
+/* estilos para los input de tipo checkbox marcados*/
+
+fieldset.otroDatos > label > input[type="checkbox"]:checked {
+    accent-color: rgb(15, 213, 235);
+}
+
+/* COMENTARIO de ANDRES: profesor encontré en los apuntes una pequeña mención de
+outline en el apartado donde se habla de ::selection, busqué y encontre
+una manera de ponerle ese borde caracteristico a la casilla */
+label[for="asignaturaDIW"] > input[type="checkbox"] {
+    outline: 3px solid blue;
+}
+
+input[name="porcentaje"]:focus{
+    border: 3.5px solid blue;
+}
+
+input[name="porcentaje"]:invalid{
+    background-color: red;
+}
+
+/* estilos para los botones*/
+input[type="submit"] {
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: lightgreen;
+    color: green;
+    font-weight: bold;
+    padding: 5px 20px 5px 20px;
+}
+
+input[type="reset"] {
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: salmon;
+    color: firebrick;
+    font-weight: bold;
+    padding: 5px 20px 5px 20px;
+}
